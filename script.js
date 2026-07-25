@@ -4,36 +4,60 @@ const video = document.getElementById("bgVideo");
 const overlay = document.getElementById("overlay");
 
 let position = -100;
+let started = false;
+let videoStarted = false;
 
-btn.onclick = () => {
+btn.addEventListener("click", () => {
+
+    if (started) return;
+    started = true;
 
     btn.disabled = true;
+    btn.innerText = "Walking...";
+
+    // Ensure video starts from the beginning
+    video.currentTime = 0;
+
+    // Mobile/Desktop responsive values
+    const endPosition = window.innerWidth + 100;
+    const halfPosition = window.innerWidth / 2;
 
     const walk = setInterval(() => {
 
         position += 5;
-
         man.style.left = position + "px";
 
-        // Halfway
-        if(position >= window.innerWidth/2 && video.style.display===""){
+        // Show and play video when man reaches halfway
+        if (position >= halfPosition && !videoStarted) {
 
-            video.style.display="block";
-            overlay.style.display="block";
+            videoStarted = true;
 
-            video.currentTime = 0;
+            video.style.display = "block";
+            overlay.style.display = "block";
 
-            video.play();
+            video.muted = false;
 
+            video.play().catch(err => {
+                console.log("Video couldn't autoplay:", err);
+            });
         }
 
-        // Stop at end
-        if(position > window.innerWidth){
+        // Stop when the man exits the screen
+        if (position >= endPosition) {
 
             clearInterval(walk);
 
+            btn.innerText = "Finished";
+
         }
 
-    },30);
+    }, 30);
 
-}
+});
+
+// If the window is resized, keep the man within bounds
+window.addEventListener("resize", () => {
+    if (position > window.innerWidth) {
+        man.style.left = (window.innerWidth + 100) + "px";
+    }
+});
