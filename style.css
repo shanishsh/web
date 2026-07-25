@@ -154,3 +154,89 @@ button{
     }
 
 }
+
+#bgVideo{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    object-fit:cover;
+    z-index:-2;
+}
+
+button{
+    position:absolute;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:12px 24px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    z-index:10;
+}
+
+
+#man{
+    position:absolute;
+    left:-80px;
+    bottom:120px;
+    width:60px;
+    height:170px;
+    transform-origin:bottom center;
+}
+
+
+/* Tablets */
+
+@media (max-width:768px){
+
+    button{
+        width:80%;
+        font-size:18px;
+        padding:14px;
+    }
+
+    #man{
+        transform:scale(0.8);
+    }
+
+    #ground{
+        height:90px;
+    }
+
+}
+
+/* Phones */
+
+@media (max-width:480px){
+
+    button{
+        width:90%;
+        font-size:16px;
+        padding:12px;
+    }
+
+    #man{
+        transform:scale(0.65);
+        bottom:90px;
+    }
+
+    #ground{
+        height:80px;
+    }
+
+}
+
+#ground{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:120px;
+    background:linear-gradient(to top,#2E7D32,#4CAF50);
+    border-top:5px solid #1B5E20;
+    z-index:-1;
+}
